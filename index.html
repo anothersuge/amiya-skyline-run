@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#218ddb"/>
 <title>阿米娅疾跑 · Skyline Run</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%23163565' d='M0 0h48v48H0z'/%3E%3Cpath fill='%23fc3' d='M24 2L42 23 24 46 6 23Z'/%3E%3Cpath fill='%23fff' d='M24 12L28 22 24 36 20 22Z'/%3E%3C/svg%3E">
-  <script type="module" crossorigin src="./assets/index-BnB_wtVp.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-D-L94145.css">
+  <script type="module" crossorigin src="./assets/index-DLZp7h5W.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BfR909_A.css">
 </head>
 <body>
 <svg id="defs" xmlns="http://www.w3.org/2000/svg">
@@ -16,6 +16,8 @@
 <symbol viewBox="0 0 32 32" id="off"><path d="M3 11H8L16 4V28L8 21H3Z" fill="currentColor"/><path d="M21 12L29 20M21 20L29 12" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/></symbol>
 <symbol viewBox="0 0 32 32" id="gem"><path d="M16 1L30 15 16 31 2 15Z" stroke="#ff8a10" fill="#ffdc35" stroke-width="2"/><path d="M3 15H29L16 30Z" fill="#ffad17"/><path d="M16 3L22 15 16 27 10 15Z" fill="#fff9ae"/><path d="M10 15H22L16 27Z" fill="#ffdd41"/></symbol>
 <symbol viewBox="0 0 32 32" id="go"><path d="M7 5Q7 2 10 4L28 14Q31 16 28 18L10 28Q7 30 7 27Z" fill="currentColor"/></symbol>
+<symbol viewBox="0 0 24 24" id="cube"><path d="M12 2 2.8 7v10L12 22l9.2-5V7L12 2Zm0 10L3 7m9 5 9-5m-9 5v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol viewBox="0 0 24 24" id="loop"><path d="m15 2 4 4-4 4M19 6H8a6 6 0 0 0-6 6m7 10-4-4 4-4m-4 4h11a6 6 0 0 0 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></symbol>
 </svg>
 <canvas id="skyline"></canvas>
 <main id="game" data-mode="loading">
@@ -29,9 +31,30 @@
 <h1><span data-text="阿米娅">阿米娅</span><span data-text="疾跑">疾跑</span></h1>
 <div class="strap"><b>SKYLINE RUN</b></div>
 </div>
+<button id="showModel" aria-label="查看阿米娅模型和动作"><svg><use href="#cube"/></svg>看动作</button>
 <div class="bottom">
 <button class="primary" id="start"><svg><use href="#go"/></svg>开始跑酷<span class="chevs"></span></button>
 <div class="tips"><div><kbd>←</kbd><kbd>→</kbd> 换道</div><div><kbd>↑</kbd> 跳跃</div><div><kbd>↓</kbd> 翻滚</div></div>
+</div>
+</section>
+<section id="gallery" aria-labelledby="galleryTitle" hidden>
+<header>
+<button id="exitGallery"><svg viewBox="0 0 24 24"><path d="M21 12H3l8-8m-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>首页</button>
+<h2 id="galleryTitle">模型展示</h2>
+<button id="resetView" aria-label="重置视角"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.4 8.4 0 1 1 .8 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>复位</button>
+</header>
+<div id="stage" role="img" aria-label="阿米娅 3D 模型，可拖动旋转视角、滚轮或双指缩放" tabindex="0"></div>
+<div id="viewTip">拖动旋转 · 滚轮缩放</div>
+<div id="playlist">
+<div class="listTitle"><svg><use href="#gem"/></svg>动作列表<span><svg><use href="#loop"/></svg>循环播放</span></div>
+<div id="motions" role="group" aria-label="选择动作">
+<button data-motion="Wave">挥手</button><button data-motion="Cheer">开心跳</button>
+<button data-motion="Spin">转圈</button><button data-motion="Tilt">歪头</button>
+<button data-motion="Sit">坐下</button><button data-motion="Idle">待机</button>
+<button data-motion="Run">跑步</button><button data-motion="Jump">跳跃</button>
+<button data-motion="Land">落地</button><button data-motion="Roll">翻滚</button>
+<button data-motion="Hit">受击</button><button data-motion="Fail">跌坐</button>
+</div>
 </div>
 </section>
 <div class="tools">
